@@ -1,0 +1,25 @@
+---- MODEL MEASURES BEGIN ----
+MEASURE customers[Repeat Customers] = 
+    COUNTROWS(
+        FILTER(
+            VALUES(customers[Customer ID]),
+            CALCULATE( DISTINCTCOUNT(sales[Order ID]) ) > 1
+        )
+    )
+MEASURE customers[Repeat Customers %] = 
+    DIVIDE([Repeat Customers], [Unique Customers], 0)
+MEASURE customers[Unique Customers] = DISTINCTCOUNT(customers[Customer ID])
+MEASURE 'KPI''s'[AOV] = DIVIDE([Total Sales], [Total Orders])
+MEASURE 'KPI''s'[Avg Revenue per Customer] = 
+    DIVIDE([Total Sales], [Unique Customers], 0)
+MEASURE 'KPI''s'[Profit Margin %] = DIVIDE([Total Profit], [Total Sales], 0)
+MEASURE 'KPI''s'[Profit per Order] = DIVIDE([Total Profit], [Total Orders])
+MEASURE 'KPI''s'[Sales LY] = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Dates'[Date]))
+MEASURE 'KPI''s'[Sales MTD] = TOTALMTD([Total Sales], 'Dates'[Date])
+MEASURE 'KPI''s'[Sales YTD] = TOTALYTD([Total Sales], 'Dates'[Date])
+MEASURE 'KPI''s'[Total Orders] = DISTINCTCOUNT(sales[Order ID])
+MEASURE 'KPI''s'[Total profit] = SUM(sales[Profit])
+MEASURE 'KPI''s'[Total Quantity] = SUM(sales[Quantity])
+MEASURE 'KPI''s'[Total Sales] = SUM(sales[Sales])
+MEASURE 'KPI''s'[YoY %] = DIVIDE([Total Sales] - [Sales LY], [Sales LY])
+---- MODEL MEASURES END ----
